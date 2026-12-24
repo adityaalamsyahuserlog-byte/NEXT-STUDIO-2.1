@@ -13,10 +13,12 @@ export default async function DashboardPage() {
       <p className="mt-2 text-zinc-400">Masuk sebagai {user?.email}</p>
 
       <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-sm text-zinc-400">
-        Fase 1 selesai: akun aktif. Fitur &quot;Buat video AI&quot; menyusul di fase berikutnya.
+        Fase 1 selesai: akun aktif. Langkah berikutnya: tambahkan API key LLM Anda (BYOK) di menu
+        Pengaturan di bawah untuk persiapan generate naskah.
       </div>
 
       <nav className="mt-8 flex flex-wrap items-center gap-4 text-sm">
+        <Link href="/settings/api-keys" className="text-indigo-400 hover:underline">API Key LLM (BYOK)</Link>
         <Link href="/account" className="text-indigo-400 hover:underline">Ganti password</Link>
         {isAdminUser(user) && (
           <Link href="/admin/codes" className="text-indigo-400 hover:underline">Kode aktivasi (admin)</Link>

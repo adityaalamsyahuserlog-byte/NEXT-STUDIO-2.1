@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/session";
 import { isAdminUser } from "@/auth-licensing/admin";
 
-const PROTECTED = ["/dashboard", "/account", "/admin"];
+const PROTECTED = ["/dashboard", "/account", "/admin", "/settings"];
 const GUEST_ONLY = ["/login", "/register", "/forgot-password"];
 
 const matches = (path: string, bases: string[]) =>

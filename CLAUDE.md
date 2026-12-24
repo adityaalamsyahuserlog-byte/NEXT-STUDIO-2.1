@@ -81,9 +81,8 @@
 ## Status Project
 
 - [x] Fase 0: Setup project (Next.js 16 sudah di-scaffold; project Supabase dibuat manual — lihat `docs/INSTALL.md`)
-- [ ] Fase 1: Auth & licensing (kode aktivasi) — **kode selesai & lolos build/tes mock;
-      tinggal uji dengan Supabase asli, ikuti `docs/CHECKLIST-FASE-1.md`**
-- [ ] Fase 2: Setup & enkripsi API key LLM (BYOK) + logic rotasi
+- [x] Fase 1: Auth & licensing (kode aktivasi) — selesai & teruji end-to-end dengan Supabase asli
+- [x] Fase 2: Setup & enkripsi API key LLM (BYOK) + logic rotasi — selesai & teruji end-to-end dengan Supabase asli
 - [ ] Fase 3: Script generation (naskah) + checkpoint approval
 - [ ] Fase 4: Video style templates (termasuk custom style user) +
       code generation (Editly) + validasi Zod
