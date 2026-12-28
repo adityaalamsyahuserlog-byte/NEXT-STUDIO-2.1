@@ -24,6 +24,7 @@ export default async function DashboardPage() {
         >
           Buat Video AI (Naskah)
         </Link>
+        <Link href="/styles" className="text-indigo-400 hover:underline">Gaya Video</Link>
         <Link href="/settings/api-keys" className="text-indigo-400 hover:underline">API Key LLM (BYOK)</Link>
         <Link href="/account" className="text-indigo-400 hover:underline">Ganti password</Link>
         {isAdminUser(user) && (
