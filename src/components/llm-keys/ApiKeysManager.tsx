@@ -10,6 +10,15 @@ import {
 } from "@/llm-keys/schemas";
 import { Message } from "@/components/auth/ui";
 
+const MODEL_PLACEHOLDERS: Record<LlmProvider, string> = {
+  gemini: "gemini-3.8-flash",
+  openai: "gpt-4o-mini",
+  anthropic: "claude-3-5-haiku-latest",
+  groq: "openai/gpt-oss-20b",
+  openrouter: "openrouter/auto",
+  custom: "nama-model-anda",
+};
+
 interface Props {
   initialKeys: LlmKeyPublic[];
 }
@@ -23,6 +32,8 @@ export function ApiKeysManager({ initialKeys }: Props) {
   const [baseUrl, setBaseUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [editingModelId, setEditingModelId] = useState<string | null>(null);
+  const [editingModelValue, setEditingModelValue] = useState("");
   const [feedback, setFeedback] = useState<{ kind: "error" | "success"; text: string } | null>(null);
 
   const isFull = keys.length >= MAX_LLM_KEYS_PER_USER;
@@ -183,7 +194,7 @@ export function ApiKeysManager({ initialKeys }: Props) {
               <input
                 type="text"
                 maxLength={100}
-                placeholder="Contoh: gemini-2.0-flash"
+                placeholder={`Default: ${MODEL_PLACEHOLDERS[provider]}`}
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-white outline-none focus:border-indigo-500"
@@ -280,6 +291,22 @@ export function ApiKeysManager({ initialKeys }: Props) {
                       <button
                         type="button"
                         disabled={busy}
+                        onClick={() => {
+                          if (editingModelId === item.id) {
+                            setEditingModelId(null);
+                          } else {
+                            setEditingModelId(item.id);
+                            setEditingModelValue(item.model ?? "");
+                          }
+                        }}
+                        className="rounded-lg border border-zinc-700 px-3 py-1.5 text-zinc-200 hover:bg-zinc-800 disabled:opacity-50"
+                      >
+                        Ubah Model
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={busy}
                         onClick={() =>
                           handlePatch(
                             item.id,
@@ -319,6 +346,41 @@ export function ApiKeysManager({ initialKeys }: Props) {
                       </button>
                     </div>
                   </div>
+
+                  {editingModelId === item.id && (
+                    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-zinc-800 pt-3">
+                      <input
+                        type="text"
+                        maxLength={100}
+                        placeholder={`Kosongkan untuk default (${MODEL_PLACEHOLDERS[item.provider]})`}
+                        value={editingModelValue}
+                        onChange={(e) => setEditingModelValue(e.target.value)}
+                        className="min-w-56 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-xs text-white outline-none focus:border-indigo-500"
+                      />
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                          await handlePatch(
+                            item.id,
+                            { model: editingModelValue.trim(), resetCooldown: true },
+                            "Model diperbarui & cooldown direset.",
+                          );
+                          setEditingModelId(null);
+                        }}
+                        className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+                      >
+                        Simpan Model
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingModelId(null)}
+                        className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800"
+                      >
+                        Batal
+                      </button>
+                    </div>
+                  )}
                 </li>
               );
             })}
