@@ -28,7 +28,10 @@ export default async function DashboardPage() {
         <Link href="/settings/api-keys" className="text-indigo-400 hover:underline">API Key LLM (BYOK)</Link>
         <Link href="/account" className="text-indigo-400 hover:underline">Ganti password</Link>
         {isAdminUser(user) && (
-          <Link href="/admin/codes" className="text-indigo-400 hover:underline">Kode aktivasi (admin)</Link>
+          <>
+            <Link href="/admin/codes" className="text-indigo-400 hover:underline">Kode aktivasi (admin)</Link>
+            <Link href="/admin/settings" className="text-indigo-400 hover:underline">Limit &amp; Antrian (admin)</Link>
+          </>
         )}
         <form action="/auth/signout" method="post">
           <button className="text-zinc-400 hover:text-white">Keluar</button>

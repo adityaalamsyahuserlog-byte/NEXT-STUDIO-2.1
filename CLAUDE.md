@@ -84,8 +84,8 @@
 - [x] Fase 1: Auth & licensing (kode aktivasi) — selesai & teruji end-to-end dengan Supabase asli
 - [x] Fase 2: Setup & enkripsi API key LLM (BYOK) + logic rotasi — selesai & teruji end-to-end dengan Supabase asli
 - [x] Fase 3: Script generation (naskah) + checkpoint approval — selesai & teruji end-to-end dengan Supabase & LLM asli
-- [ ] Fase 4: Video style templates (termasuk custom style user) + code generation (Editly JSON edit-spec) + validasi Zod — kode siap, tinggal jalankan migrasi `0004_styles_and_edit_specs.sql` & uji di browser
-- [ ] Fase 5: Caption/hashtag + limit harian + fair-queue render
+- [x] Fase 4: Video style templates (termasuk custom style user) + code generation (Editly JSON edit-spec) + validasi Zod — kode siap & sudah di-commit (`1b21ae5`)
+- [ ] Fase 5: Caption/hashtag + limit harian + fair-queue render — kode siap, tinggal jalankan migrasi `0005_caption_limits_and_queue.sql` & uji di browser
 - [ ] Fase 6: Render final + storage R2 (retensi 7 hari, kuota 500MB) +
       checkpoint approval akhir
 - [ ] Fase 7: Trend research module (ambil ide dari Google Trends/dll)

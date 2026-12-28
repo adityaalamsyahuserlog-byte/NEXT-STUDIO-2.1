@@ -6,7 +6,11 @@ import { SCRIPT_PUBLIC_COLUMNS, scriptUuidSchema, type VideoScriptRow } from "@/
 import { BUILT_IN_VIDEO_STYLES } from "@/video-style-templates/presets";
 import { STYLE_PUBLIC_COLUMNS, type CustomVideoStyleRow } from "@/video-style-templates/schemas";
 import type { VideoEditSpecRow } from "@/video-code-render/edit-spec-schema";
+import type { VideoCaptionRow } from "@/caption-hashtag/schemas";
+import { checkDailyLimit } from "@/storage-approval/daily-limit";
+import { attachEstimatedWait, type RenderJobRow } from "@/storage-approval/fair-queue";
 import { EditSpecStudio } from "@/components/scripts/EditSpecStudio";
+import { CaptionAndQueuePanel } from "@/components/scripts/CaptionAndQueuePanel";
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -41,6 +45,26 @@ export default async function ScriptEditSpecPage({ params }: PageProps) {
     .eq("user_id", auth.user.id)
     .order("version_number", { ascending: false });
 
+  const [{ data: captions }, { data: rawJobs }, dailyLimit] = await Promise.all([
+    db
+      .from("video_captions")
+      .select("*")
+      .eq("script_id", id)
+      .eq("user_id", auth.user.id)
+      .order("created_at", { ascending: false }),
+    db
+      .from("render_jobs")
+      .select("*")
+      .eq("script_id", id)
+      .eq("user_id", auth.user.id)
+      .order("created_at", { ascending: false })
+      .limit(15),
+    checkDailyLimit(auth.user.id),
+  ]);
+
+  const initialJobs = await attachEstimatedWait((rawJobs ?? []) as RenderJobRow[]);
+  const specRows = (specs ?? []) as VideoEditSpecRow[];
+
   return (
     <main className="mx-auto max-w-4xl px-4 py-12 text-zinc-100">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 text-sm">
@@ -66,12 +90,21 @@ export default async function ScriptEditSpecPage({ params }: PageProps) {
           naskah dan klik <strong>Setujui Naskah</strong> terlebih dulu sebelum memilih gaya video.
         </div>
       ) : (
-        <EditSpecStudio
-          script={script as VideoScriptRow}
-          presets={BUILT_IN_VIDEO_STYLES}
-          customStyles={(customStyles ?? []) as CustomVideoStyleRow[]}
-          initialSpecs={(specs ?? []) as VideoEditSpecRow[]}
-        />
+        <div className="space-y-6">
+          <EditSpecStudio
+            script={script as VideoScriptRow}
+            presets={BUILT_IN_VIDEO_STYLES}
+            customStyles={(customStyles ?? []) as CustomVideoStyleRow[]}
+            initialSpecs={specRows}
+          />
+          <CaptionAndQueuePanel
+            scriptId={id}
+            activeEditSpecId={specRows[0]?.id ?? null}
+            initialCaptions={(captions ?? []) as VideoCaptionRow[]}
+            initialJobs={initialJobs}
+            initialDailyLimit={dailyLimit}
+          />
+        </div>
       )}
     </main>
   );
