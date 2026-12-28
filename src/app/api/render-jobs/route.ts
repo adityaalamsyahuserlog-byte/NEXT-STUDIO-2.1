@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { isSameOrigin } from "@/lib/security/same-origin";
 import { checkDailyLimit } from "@/storage-approval/daily-limit";
+import { getUserStorageQuota } from "@/storage-approval/quota";
 import {
   attachEstimatedWait,
   type RenderJobRow,
@@ -78,6 +79,18 @@ export async function POST(req: NextRequest) {
         dailyLimit: limitStatus,
       },
       { status: 429 },
+    );
+  }
+
+  // Validasi kuota penyimpanan sementara 500 MB per akun sebelum generate baru
+  const quota = await getUserStorageQuota(auth.user.id);
+  if (quota.isFull) {
+    return NextResponse.json(
+      {
+        error:
+          "Kuota penyimpanan 500 MB sudah penuh. Download dan hapus video lama di menu Video Saya sebelum generate baru.",
+      },
+      { status: 400 },
     );
   }
 
