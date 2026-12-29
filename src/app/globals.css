@@ -1,19 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #ededed;
+  --bg: #04060f;
+  --bg-2: #060a18;
+  --ink: #f3f6ff;
+  --muted: #9aa6c4;
+  --muted-2: #6b7796;
+  --line: rgba(150, 175, 230, 0.14);
+  --line-strong: rgba(150, 175, 230, 0.24);
+  --accent: #5df0a8;
+  --accent-2: #2fd38a;
+  --accent-ink: #032018;
+  --glass: rgba(12, 18, 38, 0.6);
+  --glass-2: rgba(16, 24, 48, 0.72);
+  --background: var(--bg);
+  --foreground: var(--ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Selaraskan netral & surface ke palet deep-space DESIGN-LANDING.md */
+  --color-zinc-950: #040814;
+  --color-zinc-900: rgba(14, 21, 44, 0.72);
+  --color-zinc-800: rgba(150, 175, 230, 0.16);
+  --color-zinc-700: rgba(150, 175, 230, 0.26);
+  --color-zinc-500: #6b7796;
+  --color-zinc-400: #9aa6c4;
+  --color-zinc-300: #c7d2ee;
+  --color-zinc-200: #e2e8f8;
+  --color-zinc-100: #f3f6ff;
+
+  /* Selaraskan aksen indigo lama ke mint #5df0a8 / #2fd38a */
+  --color-indigo-950: rgba(47, 211, 138, 0.12);
+  --color-indigo-600: #5df0a8;
+  --color-indigo-500: #2fd38a;
+  --color-indigo-400: #5df0a8;
+  --color-indigo-300: #7cf5ba;
+  --color-indigo-200: #b3fbd8;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60% 45% at 85% 0%, rgba(58, 108, 255, 0.16) 0%, transparent 60%),
+    radial-gradient(50% 40% at 10% 100%, rgba(93, 240, 168, 0.1) 0%, transparent 60%),
+    radial-gradient(70% 50% at 50% 10%, rgba(16, 28, 66, 0.65) 0%, transparent 70%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pastikan tombol solid mint (bg-indigo-600 / bg-emerald-600) selalu punya kontras teks gelap */
+.bg-indigo-600,
+.bg-emerald-600 {
+  background-image: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink) !important;
+  box-shadow:
+    0 8px 24px -8px rgba(93, 240, 168, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.bg-indigo-600:hover,
+.bg-emerald-600:hover {
+  box-shadow: 0 12px 28px -8px rgba(93, 240, 168, 0.65);
+}
+
+/* Efek glassmorphism lembut untuk panel & kartu */
+.bg-zinc-900 {
+  backdrop-filter: blur(14px);
 }

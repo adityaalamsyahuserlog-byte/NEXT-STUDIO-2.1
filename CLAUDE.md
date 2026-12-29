@@ -301,11 +301,7 @@ file utuh (masalah lisensi + sulit disesuaikan).
   diskusikan dulu sama saya soal sumber aset pengganti sebelum
   Claude Code mulai kerjakan section WebGL-nya (ini bagian paling
   berat secara waktu, jangan dikerjakan sambil lalu).
-- Ini hanya untuk **landing page publik**. Dashboard, admin, dan
-  form-form di dalam app tetap pakai Aceternity/shadcn seperti biasa
-  (lihat baris Tech Stack & catatan di bawah) — jangan pasang WebGL
-  scene ini di halaman selain landing page, terlalu berat untuk
-  halaman fungsional.
+- Ini hanya untuk **animasi WebGL planet di landing page publik** (supaya halaman fungsional tetap ringan). Namun **palet warna, tipografi, glassmorphism card, dan tombol mint** diseragamkan di **seluruh aplikasi** (`src/app/globals.css`, auth, dashboard, dan semua halaman internal) sesuai permintaan user.
 
 ### Integrasi Supabase + Cloudflare R2 (storage video)
 

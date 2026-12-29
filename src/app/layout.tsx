@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Video App",
-  description: "Buat video AI dari ide atau naskah",
+  title: "Next Studio — AI Video Generator",
+  description: "Riset tren, naskah AI, JSON edit-spec tervalidasi, dan render video dengan sistem BYOK.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">{children}</body>
+      <body className="min-h-full flex flex-col bg-[#04060f] text-[#f3f6ff]">{children}</body>
     </html>
   );
 }
