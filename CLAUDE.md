@@ -86,8 +86,8 @@
 - [x] Fase 3: Script generation (naskah) + checkpoint approval — selesai & teruji end-to-end dengan Supabase & LLM asli
 - [x] Fase 4: Video style templates (termasuk custom style user) + code generation (Editly JSON edit-spec) + validasi Zod — kode siap & sudah di-commit (`1b21ae5`)
 - [x] Fase 5: Caption/hashtag + limit harian + fair-queue render — kode siap & sudah di-commit (`7364fd0`)
-- [ ] Fase 6: Render final + storage (sementara **Supabase Storage** privat `rendered-videos` untuk uji coba awal tanpa kartu kredit; siap pindah ke Cloudflare R2 mengikuti `docs/PANDUAN-MIGRASI-R2.md`) + retensi 7 hari + kuota 500MB + Checkpoint 2 — struktur web/API/UI siap, tinggal jalankan migrasi `0006_rendered_videos_and_r2.sql` & buat bucket privat `rendered-videos`
-- [ ] Fase 7: Trend research module (ambil ide dari Google Trends/dll)
+- [x] Fase 6: Render final + storage (sementara **Supabase Storage** privat `rendered-videos` untuk uji coba awal tanpa kartu kredit; siap pindah ke Cloudflare R2 mengikuti `docs/PANDUAN-MIGRASI-R2.md`) + retensi 7 hari + kuota 500MB + Checkpoint 2 — struktur web/API/UI siap & sudah di-commit (`4039986`)
+- [x] Fase 7: Trend research module (Google Trends RSS gratis tanpa API key) — selesai & sudah di-commit
 
 > Kerjakan fase berurutan. Jangan loncat ke Fase 4+ sebelum Fase 1-3
 > jalan end-to-end (1 ide → naskah → approve), supaya fondasinya solid.
