@@ -9,8 +9,7 @@ import type { VideoEditSpecRow } from "@/video-code-render/edit-spec-schema";
 import type { VideoCaptionRow } from "@/caption-hashtag/schemas";
 import { checkDailyLimit } from "@/storage-approval/daily-limit";
 import { attachEstimatedWait, type RenderJobRow } from "@/storage-approval/fair-queue";
-import { EditSpecStudio } from "@/components/scripts/EditSpecStudio";
-import { CaptionAndQueuePanel } from "@/components/scripts/CaptionAndQueuePanel";
+import { SpecWorkspaceClient } from "@/components/scripts/SpecWorkspaceClient";
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -90,21 +89,15 @@ export default async function ScriptEditSpecPage({ params }: PageProps) {
           naskah dan klik <strong>Setujui Naskah</strong> terlebih dulu sebelum memilih gaya video.
         </div>
       ) : (
-        <div className="space-y-6">
-          <EditSpecStudio
-            script={script as VideoScriptRow}
-            presets={BUILT_IN_VIDEO_STYLES}
-            customStyles={(customStyles ?? []) as CustomVideoStyleRow[]}
-            initialSpecs={specRows}
-          />
-          <CaptionAndQueuePanel
-            scriptId={id}
-            activeEditSpecId={specRows[0]?.id ?? null}
-            initialCaptions={(captions ?? []) as VideoCaptionRow[]}
-            initialJobs={initialJobs}
-            initialDailyLimit={dailyLimit}
-          />
-        </div>
+        <SpecWorkspaceClient
+          script={script as VideoScriptRow}
+          presets={BUILT_IN_VIDEO_STYLES}
+          customStyles={(customStyles ?? []) as CustomVideoStyleRow[]}
+          initialSpecs={specRows}
+          initialCaptions={(captions ?? []) as VideoCaptionRow[]}
+          initialJobs={initialJobs}
+          initialDailyLimit={dailyLimit}
+        />
       )}
     </main>
   );

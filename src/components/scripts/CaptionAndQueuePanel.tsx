@@ -131,7 +131,7 @@ export function CaptionAndQueuePanel({
       setJobs((prev) => [data.job!, ...prev]);
       setFeedback({
         kind: "success",
-        text: `Video (${jobType}) masuk antrian fair-queue. Worker render Editly akan dihubungkan di Fase 6.`,
+        text: `Video (${jobType}) masuk antrian fair-queue. Worker render akan segera memprosesnya.`,
       });
     } catch {
       setFeedback({ kind: "error", text: "Terjadi kesalahan jaringan." });
@@ -266,6 +266,12 @@ export function CaptionAndQueuePanel({
             Batas generate harian ({dailyLimit.limit} video/hari) sudah tercapai. Kuota akan reset
             pada {new Date(dailyLimit.resetAtIso).toLocaleString("id-ID")}.
           </Message>
+        )}
+
+        {!activeEditSpecId && (
+          <p className="text-xs text-amber-300">
+            Generate JSON edit-spec di bagian atas terlebih dulu agar tombol render aktif.
+          </p>
         )}
 
         <div className="flex flex-wrap gap-2">

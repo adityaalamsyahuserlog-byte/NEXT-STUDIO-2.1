@@ -21,9 +21,16 @@ interface Props {
   presets: BuiltInVideoStyle[];
   customStyles: CustomVideoStyleRow[];
   initialSpecs: VideoEditSpecRow[];
+  onActiveSpecChange?: (spec: VideoEditSpecRow | null) => void;
 }
 
-export function EditSpecStudio({ script, presets, customStyles, initialSpecs }: Props) {
+export function EditSpecStudio({
+  script,
+  presets,
+  customStyles,
+  initialSpecs,
+  onActiveSpecChange,
+}: Props) {
   const [specs, setSpecs] = useState<VideoEditSpecRow[]>(initialSpecs);
   const [selected, setSelected] = useState<string>(`preset:${presets[0]?.id ?? "stickman"}`);
   const [resolution, setResolution] = useState<"1080x1920" | "1920x1080" | "1080x1080">("1080x1920");
@@ -57,6 +64,7 @@ export function EditSpecStudio({ script, presets, customStyles, initialSpecs }: 
       }
       setSpecs((prev) => [data.editSpec!, ...prev]);
       setActiveSpec(data.editSpec);
+      onActiveSpecChange?.(data.editSpec);
       setFeedback({
         kind: "success",
         text: `JSON edit-spec v${data.editSpec.version_number} lolos validasi Zod (${data.editSpec.attempts_used}/3 percobaan) menggunakan ${data.editSpec.provider ?? "AI"}.`,
@@ -248,7 +256,10 @@ export function EditSpecStudio({ script, presets, customStyles, initialSpecs }: 
               <button
                 key={s.id}
                 type="button"
-                onClick={() => setActiveSpec(s)}
+                onClick={() => {
+                  setActiveSpec(s);
+                  onActiveSpecChange?.(s);
+                }}
                 className={`rounded-lg border px-3 py-1.5 text-xs ${
                   activeSpec?.id === s.id
                     ? "border-indigo-500 bg-indigo-950/40 text-indigo-200"

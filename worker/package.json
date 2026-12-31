@@ -1,0 +1,18 @@
+{
+  "name": "next-studio-render-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Worker render video terpisah (Editly + ffmpeg) untuk memproses antrian fair-queue render_jobs.",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "once": "node src/index.mjs --once",
+    "check": "node --check src/index.mjs && node --check src/env.mjs && node --check src/editly-adapter.mjs && node --check src/render.mjs && node --check src/storage.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  },
+  "optionalDependencies": {
+    "editly": "^0.14.2"
+  }
+}
